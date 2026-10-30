@@ -31,10 +31,10 @@ def get_day_of_week_on(date_val: datetime) -> str:
     if not isinstance(date_val, datetime):
         raise TypeError("Datetime required.")
     str_date_val = str(date_val)
-    # date_val = datetime.strftime("%Y-%m-%d")
-    date_val = datetime.strptime(str_date_val, "%A, %d %b %Y %H:%M:%S ")
+    date_val = datetime.strptime(str_date_val, "%A, %d %b %Y")
     date_val = str(date_val)
     date_val = datetime.strptime(date_val, "%A, %d %b %Y ")
+    date_val = str(date_val)
     comma_loc = date_val.find(",")
     return date_val[:comma_loc]
 
@@ -51,15 +51,6 @@ def get_current_age(birthdate: date) -> int:
     elif birthdate.month == today.month and birthdate.day > today.day:
         age -= 1
     return age
-
-
-def days_of_month(month: int) -> int:
-    if month in [4, 6, 9, 11]:
-        return 30
-    elif month == 2:
-        return 29
-    else:
-        return 31
 
 
 if __name__ == '__main__':
